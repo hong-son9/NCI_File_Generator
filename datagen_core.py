@@ -1156,7 +1156,7 @@ def _plan_rows(n: int, lc: Lifecycle, customers: int, lifecycle: bool, mst: bool
 
 
 MATURITY_FIELDS = ("matuDt", "expirationMonth")
-AMOUNT_CHANGE_FIELDS = ("loanAmt", "lmtAmt")      # số tiền vay / hạn mức: đổi -> lý do 12
+AMOUNT_CHANGE_FIELDS = ("loanAmt", "lmtAmt", "transactionAmt")      # số tiền vay / hạn mức: đổi -> lý do 12
 INFO_CHANGE_FIELDS = ("mobileNo", "email", "homeAdr", "officeAdr", "officeNm", "positionNm", "annualIncome",
                       "corpAdr", "corpTelNo", "corpWebAdr")   # INID/COID: cập nhật thông tin khách hàng
 GOOD_CLOSE = {"21": 88, "29": 4, "30": 4, "31": 4}  # tất toán bình thường (C37)
