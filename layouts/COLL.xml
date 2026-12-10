@@ -7,7 +7,7 @@
     <field name="branchNm" type="String" index="4" desc="Branch Name (N, String, 200) - 담보 취급 지점명"/>
     <field name="custCd" type="String" index="5" desc="Customer Code (Y, String, 30) - 담보제공자(담보물의 소유자)의 고객코드"/>
     <field name="ctrtNo" type="String" index="6" desc="Contract Number (Y, String, 50) - 담보 건을 식별하는 고유번호(담보번호)"/>
-    <field name="debtorCustNo" type="String" index="7" desc="Debtor Customer Code (Y, String, 20) - 담보가 제공된 대상인 주채무자의 고객코드"/>
+    <field name="debtorCustCd" type="String" index="7" desc="Debtor Customer Code (Y, String, 20) - 담보가 제공된 대상인 주채무자의 고객코드"/>
     <field name="debtorCtrtNo" type="String" index="8" desc="Debtor Contract Number (Y, String, 50) - 담보가 제공된 대출 계약번호 (Loan Info와 연결)"/>
     <field name="collRightTypeCd" type="String" index="9" desc="Collateral Right Type Code (Y, String, 2) - 담보권의 법적 성격 구분. 예: 11:질권(동산·점유이전), 12:저당권(부동산 등 점유유지), 13:보증(인적담보) 등 (NCI Code Master C25 참조)"/>
     <field name="collTypeCd" type="String" index="10" desc="Collateral Type Code (Y, String, 2) - 담보물의 종류 코드. 예: 11:토지이용권, 12:운송수단(차량), 18:예금증서 등 (NCI Code Master C24 참조)"/>

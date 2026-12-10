@@ -5,7 +5,7 @@
     <field name="instCd" required="Y" maxLen="7"/>
     <field name="branchCd" required="N" maxLen="20"/>
     <field name="branchNm" required="N" maxLen="200"/>
-    <field name="custNo" required="Y" maxLen="20" errCodeMissing="E127" default="CUST{cust:06d}"/>
+    <field name="custCd" required="Y" maxLen="20" errCodeMissing="E127" default="CUST{cust:06d}"/>
     <field name="ctrtNo" required="Y" maxLen="50" errCode="E183" default="TO{run}{seq:06d}"/>
     <field name="occrDt" required="Y" maxLen="8" format="yyyymmdd" notFuture="Y" errCode="E129"/>
     <field name="matuDt" required="N" maxLen="8" format="yyyymmdd" errCode="E133"/>
