@@ -7,7 +7,7 @@
     <field name="branchNm" type="String" index="4" desc="Branch Name (N, String, 200) - 보증 취급 지점명"/>
     <field name="custCd" type="String" index="5" desc="Customer Code (Y, String, 30) - 보증인(보증을 제공한 사람/법인)의 고객코드"/>
     <field name="ctrtNo" type="String" index="6" desc="Contract Number (Y, String, 50) - 보증 건을 식별하는 고유번호(보증계약번호)"/>
-    <field name="debtorCustCd" type="String" index="7" desc="Debtor Customer Code (Y, String, 20) - 보증의 대상이 되는 주채무자의 고객코드 (Individual/Corporate Identification Info와 연결)"/>
+    <field name="debtorCustNo" type="String" index="7" desc="Debtor Customer Code (Y, String, 20) - 보증의 대상이 되는 주채무자의 고객코드 (Individual/Corporate Identification Info와 연결)"/>
     <field name="debtorCtrtNo" type="String" index="8" desc="Debtor Contract Number (Y, String, 50) - 보증 대상이 되는 주채무자의 대출(여신) 계약번호 (Loan Info와 연결)"/>
     <field name="occrDt" type="String" index="9" desc="Occurrence Date (Y, String, 8) - 보증 계약 개시일 (yyyymmdd)"/>
     <field name="guarTypeCd" type="String" index="10" desc="Guarantee Type Code (Y, String, 2) - 보증의 유형 코드. 예: 11:지급보증, 12:일반보증, 14:무한책임 법인보증 등 (NCI Code Master C23 참조)"/>
