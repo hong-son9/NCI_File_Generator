@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout infoCd="COBO" delimiter="|:" fieldCount="14">
+    <field index="0"  name="recordType"      type="String"     desc="Record Type (D)"/>
+    <field index="1"  name="evtCd"           type="String"     desc="Registration Event"/>
+    <field index="2"  name="instCd"          type="String"     desc="Institution Code"/>
+    <field index="3"  name="branchCd"        type="String"     desc="Branch Code"/>
+    <field index="4"  name="branchNm"        type="String"     desc="Branch Name"/>
+    <field index="5"  name="custNo"          type="String"     desc="Customer Code (co-borrower)"/>
+    <field index="6"  name="leadCustNo"      type="String"     desc="Lead Borrower's Customer Code"/>
+    <field index="7"  name="ctrtNo"          type="String"     desc="Contract Number"/>
+    <field index="8"  name="occrDt"          type="String"     desc="Date joined as co-borrower"/>
+    <field index="9"  name="rltdTypeCd"      type="String"     desc="Co-Borrower Relationship Type"/>
+    <field index="10" name="liabilityTypeCd" type="String"     desc="Co-Borrower Liability Type"/>
+    <field index="11" name="liableAmt"       type="BigDecimal" desc="Co-Borrower's Liable Amount"/>
+    <field index="12" name="chgClsDt"        type="String"     desc="Date changed(closed)"/>
+    <field index="13" name="consentFg"       type="String"     desc="Consent of information collection"/>
+</layout>

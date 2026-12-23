@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rules infoCd="COBO">
+    <field name="recordType" required="Y" maxLen="1" values="D"/>
+    <field name="evtCd" required="Y" maxLen="1" codeRef="C04" errCode="E143" weights="1:60,3:20,2:15,7:5"/>
+    <field name="instCd" required="Y" maxLen="7"/>
+    <field name="branchCd" required="N" maxLen="20"/>
+    <field name="branchNm" required="N" maxLen="200"/>
+    <!-- Co-borrower's OWN customer code (not the lead borrower's) -->
+    <field name="custNo" required="Y" maxLen="30" errCodeMissing="E127" default="CUST{cust:06d}"/>
+    <!-- Lead borrower's customer code, must exist in Loan Info. Missing => L006 (no dedicated code in the spec) -->
+    <field name="leadCustNo" required="Y" maxLen="30" default="CUST{lead:06d}"/>
+    <field name="ctrtNo" required="Y" maxLen="50" errCode="E183" default="LN{run}{seq:06d}"/>
+    <field name="occrDt" required="Y" maxLen="8" format="yyyymmdd" notFuture="Y" errCode="E129"/>
+    <field name="rltdTypeCd" required="N" maxLen="2" codeRef="C41"/>
+    <!-- 1 = joint and several, 2 = divided (pro-rata) -->
+    <field name="liabilityTypeCd" required="Y" maxLen="1" codeRef="C43" values="1,2" weights="1:60,2:40"/>
+    <field name="liableAmt" required="Y" maxLen="18" genRange="10000000-1000000000"/>
+    <field name="chgClsDt" required="M" maxLen="8" format="yyyymmdd" notFuture="Y" errCode="E121"/>
+    <!-- TODO: consentFg = 0 must be rejected but the spec gives no error code. E191 is taken from the CARD rules; confirm. -->
+    <field name="consentFg" required="Y" maxLen="1" values="1,0" errCode="E191" weights="1:98,0:2"/>
+    <field name="respCd" required="N" maxLen="4" fillRate="0"/>
+
+    <!-- chgClsDt is mandatory for close (2) and change (3). Spec 5.2.1 returns E121 when it is missing; the layout check would return L012 first. -->
+    <rule type="requiredWhen" field="chgClsDt" when="evtCd" in="2,3" errCode="E121"/>
+    <!-- Close/change date must not be earlier than the date joined as co-borrower (same day is allowed) -->
+    <rule type="dateOrder" a="occrDt" b="chgClsDt" gap="0-1500" errCode="E121"/>
+    <!-- Co-borrower and lead borrower must be different people -->
+    <!-- TODO: "notEqual" is a NEW rule type. Add support in the generator/validator, or drop this rule. -->
+    <rule type="notEqual" a="custNo" b="leadCustNo" errCode="E361"/>
+    <!-- Checked against the loan ledger, not within one record, so it is NOT expressed here:
+         liableAmt <= loan_amt (E360), occrDt >= loan fst_occr_dt (E362), lead borrower / loan not found (E358). -->
+</rules>
