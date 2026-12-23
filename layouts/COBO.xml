@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout infoCd="COBO" delimiter="|:" fieldCount="14">
+<layout infoCd="COBO" delimiter="|:" fieldCount="15">
     <field index="0"  name="recordType"      type="String"     desc="Record Type (D)"/>
     <field index="1"  name="evtCd"           type="String"     desc="Registration Event"/>
     <field index="2"  name="instCd"          type="String"     desc="Institution Code"/>
@@ -14,4 +14,5 @@
     <field index="11" name="liableAmt"       type="BigDecimal" desc="Co-Borrower's Liable Amount"/>
     <field index="12" name="chgClsDt"        type="String"     desc="Date changed(closed)"/>
     <field index="13" name="consentFg"       type="String"     desc="Consent of information collection"/>
+    <field name="respCd" type="String" index="14" desc="Response Code (Y, String, 4)"/>
 </layout>
