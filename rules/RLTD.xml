@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rules infoCd="RTPS">
+    <field name="recordType" required="Y" maxLen="1" values="D"/>
+    <field name="evtCd" required="Y" maxLen="1" codeRef="C04" values="1,2,3,7" errCode="E143" weights="1:85,2:5,3:7,7:3"/>
+    <field name="instCd" required="Y" maxLen="7"/>
+    <field name="branchCd" required="N" maxLen="20"/>
+    <field name="branchNm" required="N" maxLen="200"/>
+    <field name="mainCustNo" required="Y" maxLen="30" default="CUST{cust:06d}"/>
+    <field name="subjectType" required="Y" maxLen="1" codeRef="C01" values="1"/>
+    <!-- M1: bắt buộc ít nhất một trong cccdNo, cmndNo, idNumber -->
+    <field name="cccdNo" required="N" maxLen="12" errCode="E175" default="{seq:012d}"/>
+    <!-- Layout ghi tối đa 9, ghi chú cho phép 12: cần BA chốt -->
+    <field name="cmndNo" required="N" maxLen="9" fillRate="0"/>
+    <field name="idCardType" required="N" maxLen="1" codeRef="C03" values="3,4,5,6,7,8" errCode="E102" fillRate="0"/>
+    <field name="idNumber" required="N" maxLen="20" fillRate="0"/>
+    <field name="idIssueDt" required="N" maxLen="8" format="yyyymmdd" notFuture="Y" fillRate="0"/>
+    <field name="taxCode" required="N" maxLen="15" fillRate="0"/>
+    <field name="membNm" required="Y" maxLen="250" errCodeMissing="E177" default="TEST PERSON {cust:06d}"/>
+    <!-- weights chỉ gồm mã quản trị để khớp với positionTitleNm mặc định -->
+    <field name="rltdTypeCd" required="Y" maxLen="2" codeRef="C42" weights="11:20,12:20,14:40,15:20"/>
+    <!-- M2: bắt buộc khi rltdTypeCd thuộc 11-16, 18, 19 -->
+    <field name="positionTitleNm" required="N" maxLen="100" default="Legal Representative"/>
+    <!-- E191 lấy theo mẫu CRPY -->
+    <field name="consentFg" required="Y" maxLen="1" values="1,0" errCode="E191" weights="1:97,0:3"/>
+    <field name="respCd" required="N" maxLen="4" fillRate="0"/>
+</rules>

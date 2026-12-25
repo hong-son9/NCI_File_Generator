@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout delimiter="|:" fieldCount="18">
+    <field index="0" name="recordType" type="String" desc="recordType"/>
+    <field index="1" name="evtCd" type="String" desc="evtCd"/>
+    <field index="2" name="instCd" type="String" desc="instCd"/>
+    <field index="3" name="branchCd" type="String" desc="branchCd"/>
+    <field index="4" name="branchNm" type="String" desc="branchNm"/>
+    <field index="5" name="mainCustNo" type="String" desc="mainCustNo"/>
+    <field index="6" name="subjectType" type="String" desc="subjectType"/>
+    <field index="7" name="cccdNo" type="String" desc="cccdNo"/>
+    <field index="8" name="cmndNo" type="String" desc="cmndNo"/>
+    <field index="9" name="idCardType" type="String" desc="idCardType"/>
+    <field index="10" name="idNumber" type="String" desc="idNumber"/>
+    <field index="11" name="idIssueDt" type="String" desc="idIssueDt"/>
+    <field index="12" name="taxCode" type="String" desc="taxCode"/>
+    <field index="13" name="membNm" type="String" desc="membNm"/>
+    <field index="14" name="rltdTypeCd" type="String" desc="rltdTypeCd"/>
+    <field index="15" name="positionTitleNm" type="String" desc="positionTitleNm"/>
+    <field index="16" name="consentFg" type="String" desc="consentFg"/>
+    <field index="17" name="respCd"   type="String"  desc="Response Code (Y, String, 4) - 응답코드"/>
+</layout>
